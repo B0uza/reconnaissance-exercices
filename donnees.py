@@ -73,9 +73,9 @@ def separer_personnes(sujets, graine=0):
     personnes = np.random.default_rng(graine).permutation(np.unique(sujets))
     p_train, p_val, p_test = personnes[:6], personnes[6:8], personnes[8:]
     # À TOI (2). Un masque est un tableau de vrai/faux. Indice : np.isin(sujets, liste)
-    train = ...
-    val = ...
-    test = ...
+    train =np.isin(sujets,p_train)
+    val = np.isin(sujets,p_val)
+    test = np.isin(sujets,p_test)
     return train, val, test
 
 
@@ -83,8 +83,8 @@ def statistiques(X_train):
     """Moyenne et écart-type de chaque capteur, calculés sur l'entraînement seulement."""
     # À TOI (3). X_train a la forme (fenêtres, capteurs, temps) et il faut UNE valeur par capteur.
     # Indice : axis=(0, 2) et keepdims=True
-    moyenne = ...
-    ecart = ...
+    moyenne = np.mean(X_train,axis=(0,2),keepdims=True)
+    ecart = np.std(X_train,axis=(0,2),keepdims=True)
     return moyenne, ecart
 
 
