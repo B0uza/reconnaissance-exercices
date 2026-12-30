@@ -13,10 +13,10 @@ class Fenetres(Dataset):
 
     # À TOI (4). Combien d'exemples ? Et quel est l'exemple i (la fenêtre et son label) ?
     def __len__(self):
-        return ...
+        return len(self.X)
 
     def __getitem__(self, i):
-        return ...
+        return self.X[i],self.y[i]
 
 
 def creer_modele(n_capteurs, n_classes):
