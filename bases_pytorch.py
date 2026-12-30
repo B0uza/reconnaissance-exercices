@@ -12,12 +12,12 @@ def ajuster_droite(x, cible, pas=0.1, tours=200):
     b = torch.tensor(0.0, requires_grad=True)
     for _ in range(tours):
         # À TOI (1). L'erreur est la moyenne des écarts au carré.
-        prediction = ...
-        erreur = ...
+        prediction = x*a+b
+        erreur = ((prediction- cible) ** 2).mean()
         erreur.backward()  # calcule a.grad et b.grad
         with torch.no_grad():  # on ne veut pas dériver la mise à jour elle-même
-            a -= ...  # sens opposé au gradient, multiplié par le pas
-            b -= ...
+            a -= pas*a.grad  # sens opposé au gradient, multiplié par le pas
+            b -= pas*b.grad
             a.grad.zero_()
             b.grad.zero_()
     return a.item(), b.item()
